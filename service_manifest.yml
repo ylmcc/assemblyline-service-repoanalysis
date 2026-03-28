@@ -1,0 +1,24 @@
+name: RepoAnalysis
+version: 4.7.0.stable3
+description: >
+  Analyzes git repositories from URLs or git bundle files. Enumerates all
+  branches and extracts every branch's working tree for downstream analysis,
+  ensuring files that exist only on non-default branches are not missed.
+
+accepts: .*
+rejects: empty|metadata/.*
+
+stage: EXTRACT
+category: Extraction
+
+timeout: 300
+disable_cache: true
+
+enabled: true
+is_external: false
+
+docker_config:
+  image: ${REGISTRY}assemblyline-service-repoanalysis:$SERVICE_TAG
+  allow_internet_access: true
+  cpu_cores: 1.0
+  ram_mb: 1024
